@@ -5,11 +5,32 @@ import Footer from "../../components/Footer.astro";
 import CommandPalette from "../../components/CommandPalette.astro";
 import ScrollToTop from "../../components/ScrollToTop.astro";
 import { getCollection } from "astro:content";
-import { Calendar, Clock, ArrowRight, ArrowLeft } from "lucide-astro";
+import { Image, getImage } from "astro:assets";
+import statueImg from "../../assets/stickers/statue.webp";
+import crownImg from "../../assets/stickers/crown.webp";
+import tigerImg from "../../assets/stickers/tiger.webp";
+import moonImg from "../../assets/stickers/moon.webp";
+import {
+  Calendar,
+  Clock,
+  ArrowRight,
+  ArrowLeft,
+  Crown,
+  Sparkles,
+  Command,
+} from "lucide-astro";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const optimizedStatue = await getImage({
+  src: statueImg,
+  width: 220,
+  height: 260,
+  quality: 85,
+  format: "webp",
+});
 
 function formatDate(d: Date) {
   return d.toLocaleDateString("en-US", {
@@ -23,14 +44,15 @@ function formatDate(d: Date) {
 <Layout
   title="Blog & Technical Writings"
   description="Articles, architectural notes, and engineering breakdowns on React Native, C++ JSI, TypeScript, and modern web systems by Nukala Abhiram."
+  preloadImage={optimizedStatue.src}
 >
   <CommandPalette />
   <Nav />
 
-  <main class="w-full flex-1 pt-3 sm:pt-4 pb-16 font-sans">
+  <main class="w-full flex-1 pt-4 sm:pt-6 pb-16 font-sans">
     <div class="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-      <!-- Back Link -->
-      <div class="mb-1.5 sm:mb-2">
+      <!-- Breadcrumb / Back Link -->
+      <div class="mb-3 sm:mb-4">
         <a
           href="/"
           class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-500 hover:text-orange-700 dark:hover:text-orange-400 transition-colors group"
@@ -40,15 +62,182 @@ function formatDate(d: Date) {
         </a>
       </div>
 
-      <!-- Page Header -->
-      <div class="pb-6 border-b border-neutral-200 dark:border-neutral-800">
-        <h1 class="font-serif text-4xl sm:text-6xl font-normal text-neutral-950 dark:text-white leading-[1.08] tracking-tight">
-          Engineering &amp;{" "}
-          <span class="italic text-orange-700 dark:text-orange-400 aurora-text-gradient">
-            Technical Writings
-          </span>
-        </h1>
-      </div>
+      <!-- Rich Editorial Header Grid with Crowned Mascot Showcase -->
+      <header class="pb-8 border-b border-neutral-200 dark:border-neutral-800">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Column: Headline, Summary & Category Tags -->
+          <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+            <!-- Kicker Badge -->
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-orange-500/25 bg-orange-500/10 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400 font-mono text-xs font-medium">
+              <span class="size-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+              <span>ESSAYS &amp; ARCHITECTURAL DISPATCHES</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-neutral-950 dark:text-white leading-[1.08] tracking-tight">
+              Engineering &amp;{" "}
+              <span class="italic text-orange-700 dark:text-orange-400 aurora-text-gradient">
+                Technical Writings
+              </span>
+            </h1>
+
+            <!-- Subtitle Description -->
+            <p class="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans max-w-2xl">
+              Deep dives, architectural notes, and production engineering breakdowns across React Native, C++ JSI &amp; Nitro Modules, Hermes internals, and distributed web systems.
+            </p>
+
+            <!-- Metadata Meta Bar -->
+            <div class="pt-2 flex flex-wrap items-center gap-2.5 text-xs font-mono text-neutral-500">
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200">
+                {posts.length} {posts.length === 1 ? "Article" : "Articles"} Published
+              </span>
+              <span class="text-neutral-300 dark:text-neutral-700 select-none">·</span>
+              <span class="hover:text-orange-700 dark:hover:text-orange-400 transition-colors">
+                React Native (New Arch)
+              </span>
+              <span class="text-neutral-300 dark:text-neutral-700 select-none">·</span>
+              <span class="hover:text-orange-700 dark:hover:text-orange-400 transition-colors">
+                C++ JSI &amp; Nitro Modules
+              </span>
+              <span class="text-neutral-300 dark:text-neutral-700 select-none">·</span>
+              <span class="hover:text-orange-700 dark:hover:text-orange-400 transition-colors">
+                Architecture
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Crowned Apollo / Tiger Sticker Showcase -->
+          <div class="lg:col-span-5 xl:col-span-4 flex flex-col items-center justify-center pt-2 lg:pt-0">
+            <div class="relative w-full max-w-sm flex flex-col items-center select-none group">
+              <!-- Multi-layer Aurora Pulse Halos Behind Artwork -->
+              <div
+                class="absolute -inset-4 rounded-full bg-gradient-to-tr from-orange-500/25 via-amber-400/20 to-transparent blur-3xl pointer-events-none -z-10 animate-pulse"
+                style="animation-duration: 6s;"
+              ></div>
+              <div
+                class="absolute -top-10 -right-6 w-32 h-32 rounded-full bg-orange-600/15 blur-2xl pointer-events-none -z-10"
+              ></div>
+
+              <!-- Sticker Composition Stage -->
+              <div class="relative w-60 sm:w-68 h-60 sm:h-68 flex items-center justify-center">
+                <!-- Halftone Moon in upper-right celestial background -->
+                <div class="absolute -top-1 -right-2 w-24 sm:w-28 transform rotate-6 hover:rotate-12 transition-transform duration-500 pointer-events-none opacity-80 dark:opacity-90 float-element-alt">
+                  <Image
+                    src={moonImg}
+                    alt="Halftone Moon in space"
+                    width={140}
+                    height={140}
+                    quality={80}
+                    class="w-full h-auto filter drop-shadow-[0_8px_18px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_8px_20px_rgba(249,115,22,0.22)]"
+                  />
+                </div>
+
+                <!-- Crowned Figure 1: Classical Apollo Bust with Imperial Crown -->
+                <div
+                  id="crowned-apollo-fig"
+                  class="crowned-fig relative z-10 w-40 sm:w-48 transform -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 cursor-pointer float-element"
+                  title="Click to toggle crown between Apollo and Tiger!"
+                >
+                  <!-- The Imperial Crown sitting atop Apollo's head -->
+                  <div class="crown-elem absolute -top-7 sm:-top-9 left-1/2 -translate-x-[42%] w-20 sm:w-24 transform rotate-[11deg] hover:rotate-[16deg] hover:-translate-y-1 transition-transform duration-300 z-20 pointer-events-none">
+                    <Image
+                      src={crownImg}
+                      alt="Golden Imperial Crown"
+                      width={120}
+                      height={98}
+                      quality={90}
+                      class="w-full h-auto filter drop-shadow-[0_4px_10px_rgba(217,119,6,0.45)] dark:drop-shadow-[0_4px_14px_rgba(251,191,36,0.5)]"
+                    />
+                  </div>
+
+                  <!-- Apollo Bust Image -->
+                  <Image
+                    src={statueImg}
+                    alt="Classical Apollo Bust wearing an Imperial Crown"
+                    width={220}
+                    height={260}
+                    quality={85}
+                    loading="eager"
+                    fetchpriority="high"
+                    class="w-full h-auto object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_12px_30px_rgba(0,0,0,0.7)]"
+                  />
+                </div>
+
+                <!-- Crowned Figure 2: Bengal Tiger Mascot with Imperial Crown (Toggled via button or click) -->
+                <div
+                  id="crowned-tiger-fig"
+                  class="crowned-fig hidden relative z-10 w-40 sm:w-48 transform -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 cursor-pointer float-element"
+                  title="Click to toggle crown between Apollo and Tiger!"
+                >
+                  <!-- The Imperial Crown sitting atop Tiger's head -->
+                  <div class="crown-elem absolute -top-7 sm:-top-9 left-1/2 -translate-x-1/2 w-20 sm:w-24 transform -rotate-[5deg] hover:-rotate-[9deg] hover:-translate-y-1 transition-transform duration-300 z-20 pointer-events-none">
+                    <Image
+                      src={crownImg}
+                      alt="Golden Imperial Crown"
+                      width={120}
+                      height={98}
+                      quality={90}
+                      class="w-full h-auto filter drop-shadow-[0_4px_10px_rgba(217,119,6,0.45)] dark:drop-shadow-[0_4px_14px_rgba(251,191,36,0.5)]"
+                    />
+                  </div>
+
+                  <!-- Tiger Mascot Image -->
+                  <Image
+                    src={tigerImg}
+                    alt="Bengal Tiger Mascot wearing an Imperial Crown"
+                    width={220}
+                    height={224}
+                    quality={85}
+                    class="w-full h-auto object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_12px_30px_rgba(0,0,0,0.7)]"
+                  />
+                </div>
+
+                <!-- Floating Sector Badge -->
+                <div
+                  id="crowned-badge"
+                  class="absolute -bottom-1 left-1 sm:left-2 z-20 px-2.5 py-1 rounded-md bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-neutral-800 shadow-md text-[10px] font-mono text-neutral-700 dark:text-neutral-300 backdrop-blur-xs flex items-center gap-1.5 transition-all"
+                >
+                  <span class="size-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+                  <span id="crowned-badge-text">APOLLO-REX · CROWNED ARCHITECTURE</span>
+                </div>
+              </div>
+
+              <!-- Interactive Switcher Pill: Apollo 👑 Tiger -->
+              <div class="mt-3 inline-flex items-center p-0.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/70 font-mono text-[11px] gap-1">
+                <button
+                  type="button"
+                  id="btn-crown-apollo"
+                  class="crown-toggle-btn px-2.5 py-1 rounded-md font-medium transition-all text-neutral-950 dark:text-white bg-white dark:bg-neutral-800 shadow-xs flex items-center gap-1 cursor-pointer"
+                  aria-label="Crown Apollo"
+                >
+                  <span>🏛️ Apollo</span>
+                  <Crown class="size-3 text-amber-500" />
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-crown-tiger"
+                  class="crown-toggle-btn px-2.5 py-1 rounded-md font-medium transition-all text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white flex items-center gap-1 cursor-pointer"
+                  aria-label="Crown Tiger"
+                >
+                  <span>🐯 Tiger</span>
+                  <Crown class="size-3 text-amber-500 opacity-60" />
+                </button>
+              </div>
+
+              <!-- Witty Quotation Box -->
+              <div class="w-full mt-4 p-3.5 rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/60 dark:bg-neutral-900/60 space-y-1 font-mono text-xs backdrop-blur-xs">
+                <p id="crowned-quote-text" class="italic text-neutral-800 dark:text-neutral-200 text-[11px] sm:text-xs leading-relaxed text-left">
+                  “Any code can run in production. Legendary code wears a crown and never leaks memory.”
+                </p>
+                <p id="crowned-quote-cite" class="text-[10px] text-orange-700 dark:text-orange-400 uppercase tracking-widest font-semibold text-right">
+                  — ESSAYS ON ARCHITECTURAL MONARCHY
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
 
       <!-- Articles Stream or Empty State -->
       {posts.length > 0 ? (
@@ -115,9 +304,141 @@ function formatDate(d: Date) {
           </p>
         </div>
       )}
+
+      <!-- Bottom Exploration Banner with Stickers & Dialogue -->
+      <div class="mt-14 p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100/50 dark:bg-[#111218]/60 backdrop-blur-xs flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left max-w-xl">
+          <div class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-orange-700 dark:text-orange-400">
+            <Sparkles class="size-3.5" />
+            <span>Engineering Craft &amp; Collaboration</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-neutral-950 dark:text-white font-normal">
+            Have questions or an architecture to discuss?
+          </h3>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
+            Whether it’s React Native JSI internals, Nitro Modules, or building high-stakes production systems, I’m always open to discussing technical ideas and solving complex problems.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="/#contact"
+            class="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-lg bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 hover:bg-orange-700 dark:hover:bg-orange-500 hover:text-white text-xs sm:text-sm font-medium transition-all shadow-sm"
+          >
+            <span>Get in Touch</span>
+            <ArrowRight class="size-3.5" />
+          </a>
+          <button
+            type="button"
+            data-command-trigger
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/70 hover:border-orange-500 hover:text-orange-700 dark:hover:text-orange-400 text-xs sm:text-sm font-medium text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+            title="Open Command Palette (Cmd + K)"
+          >
+            <Command class="size-3.5 text-neutral-400" />
+            <span>Menu</span>
+            <kbd class="text-[9px] px-1 py-0.2 rounded bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400">⌘K</kbd>
+          </button>
+        </div>
+      </div>
     </div>
   </main>
 
   <Footer />
   <ScrollToTop />
 </Layout>
+
+<style>
+  @keyframes floatSlow {
+    0%, 100% {
+      transform: translateY(0px) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-7px) rotate(0deg);
+    }
+  }
+
+  @keyframes floatAlt {
+    0%, 100% {
+      transform: translateY(0px) rotate(6deg);
+    }
+    50% {
+      transform: translateY(5px) rotate(8deg);
+    }
+  }
+
+  .float-element {
+    animation: floatSlow 7s ease-in-out infinite;
+  }
+
+  .float-element-alt {
+    animation: floatAlt 8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float-element,
+    .float-element-alt {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const apolloFig = document.getElementById("crowned-apollo-fig");
+    const tigerFig = document.getElementById("crowned-tiger-fig");
+    const btnApollo = document.getElementById("btn-crown-apollo");
+    const btnTiger = document.getElementById("btn-crown-tiger");
+    const badgeText = document.getElementById("crowned-badge-text");
+    const quoteText = document.getElementById("crowned-quote-text");
+    const quoteCite = document.getElementById("crowned-quote-cite");
+
+    let current = "apollo";
+
+    function setCrowned(mode) {
+      current = mode;
+      try {
+        localStorage.setItem("crowned_preference", mode);
+      } catch (_) {}
+
+      if (mode === "apollo") {
+        apolloFig?.classList.remove("hidden");
+        tigerFig?.classList.add("hidden");
+
+        btnApollo?.classList.add("text-neutral-950", "dark:text-white", "bg-white", "dark:bg-neutral-800", "shadow-xs");
+        btnApollo?.classList.remove("text-neutral-600", "dark:text-neutral-400");
+
+        btnTiger?.classList.remove("text-neutral-950", "dark:text-white", "bg-white", "dark:bg-neutral-800", "shadow-xs");
+        btnTiger?.classList.add("text-neutral-600", "dark:text-neutral-400");
+
+        if (badgeText) badgeText.textContent = "APOLLO-REX · CROWNED ARCHITECTURE";
+        if (quoteText) quoteText.textContent = "“Any code can run in production. Legendary code wears a crown and never leaks memory.”";
+        if (quoteCite) quoteCite.textContent = "— ESSAYS ON ARCHITECTURAL MONARCHY";
+      } else {
+        tigerFig?.classList.remove("hidden");
+        apolloFig?.classList.add("hidden");
+
+        btnTiger?.classList.add("text-neutral-950", "dark:text-white", "bg-white", "dark:bg-neutral-800", "shadow-xs");
+        btnTiger?.classList.remove("text-neutral-600", "dark:text-neutral-400");
+
+        btnApollo?.classList.remove("text-neutral-950", "dark:text-white", "bg-white", "dark:bg-neutral-800", "shadow-xs");
+        btnApollo?.classList.add("text-neutral-600", "dark:text-neutral-400");
+
+        if (badgeText) badgeText.textContent = "TIGER-REX · HYDERABAD MONARCH";
+        if (quoteText) quoteText.textContent = "“Fierce execution, native performance, and a crown earned through 60 FPS Hermes profiling.”";
+        if (quoteCite) quoteCite.textContent = "— THE TIGER’S GUIDE TO PRODUCTION JSI";
+      }
+    }
+
+    btnApollo?.addEventListener("click", () => setCrowned("apollo"));
+    btnTiger?.addEventListener("click", () => setCrowned("tiger"));
+
+    // Clicking the sticker itself toggles to the other
+    apolloFig?.addEventListener("click", () => setCrowned("tiger"));
+    tigerFig?.addEventListener("click", () => setCrowned("apollo"));
+
+    try {
+      const saved = localStorage.getItem("crowned_preference");
+      if (saved === "tiger") setCrowned("tiger");
+    } catch (_) {}
+  })();
+</script>
