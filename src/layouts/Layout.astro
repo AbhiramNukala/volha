@@ -44,7 +44,7 @@ const title = pageTitle
     : `${pageTitle} — ${personal.name}`
   : defaultTitle;
 
-const defaultDescription = "Software Engineer specializing in React.js web apps and React Native iOS/Android apps with TypeScript & C++ JSI. Explore projects, architecture, and technical writings.";
+const defaultDescription = "Software Engineer specializing in React Native (iOS & Android), React.js web apps, TypeScript, C++ JSI Nitro Modules, and Go backend systems. Explore projects, architecture, and technical writings.";
 const description = pageDescription || defaultDescription;
 
 // Ensure trailing slash consistency with Astro site config
@@ -77,12 +77,17 @@ const jsonLdGraph: any[] = [
       "@type": "Organization",
       name: "Mindwave AI Solutions",
     },
+    alumniOf: {
+      "@type": "EducationalOrganization",
+      name: "Malla Reddy Engineering College and Management Sciences",
+    },
     sameAs: [links.github, links.linkedin, links.npm],
     knowsAbout: [
       "React Native",
       "React.js",
       "TypeScript",
       "JavaScript",
+      "Go",
       "C++",
       "JSI",
       "Nitro Modules",
@@ -90,8 +95,12 @@ const jsonLdGraph: any[] = [
       "Hermes Engine",
       "Redux Toolkit",
       "RTK Query",
+      "TanStack Query",
       "Role-Based Access Control",
       "Cashfree",
+      "Firebase FCM",
+      "APNs",
+      "Sentry",
     ],
   },
   {
@@ -221,7 +230,7 @@ const jsonLd = {
     <meta name="author" content={personal.name} />
     <meta
       name="keywords"
-      content="Nukala Abhiram, React.js, React Native, TypeScript, C++, JSI, Nitro Modules, Expo, Hyderabad, India"
+      content="Nukala Abhiram, Abhiram Nukala, React Native, React.js, TypeScript, Go, C++, JSI, Nitro Modules, Expo, EAS, RTK Query, MedicalShare, SafeRoute, Musidy, Interval 360, Estimate AI, Hyderabad, India"
     />
     <meta
       name="robots"
@@ -295,7 +304,6 @@ const jsonLd = {
     <meta name="theme-color" content="#fafaf9" id="meta-theme-color" />
 
     <!-- Favicon & Touch Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />

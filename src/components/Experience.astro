@@ -1,6 +1,6 @@
 ---
 import Section from "./Section.astro";
-import { experience } from "../data";
+import { experience, education } from "../data";
 import { ArrowRight, Dot } from "lucide-astro";
 ---
 
@@ -72,5 +72,28 @@ import { ArrowRight, Dot } from "lucide-astro";
         </div>
       </div>
     ))}
+
+    <!-- Education Row -->
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-14 pt-6 border-t border-neutral-200 dark:border-neutral-800">
+      <div class="lg:col-span-4 space-y-1">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-orange-700 dark:text-orange-400">
+          Education
+        </span>
+        <div class="flex flex-wrap items-center gap-1 font-mono text-xs text-neutral-500 pt-0.5">
+          <span>{education.period}</span>
+          <Dot class="size-3 -mx-1 text-neutral-400 dark:text-neutral-600" />
+          <span>{education.place}</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-1">
+        <h3 class="font-serif text-2xl sm:text-3xl font-normal text-neutral-950 dark:text-white tracking-tight">
+          {education.institution}
+        </h3>
+        <p class="text-sm text-neutral-700 dark:text-neutral-300">
+          {education.degree}
+        </p>
+      </div>
+    </div>
   </div>
 </Section>

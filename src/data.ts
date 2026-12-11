@@ -18,13 +18,13 @@ export const exp = calculateExperience();
 
 export const personal = {
   name: "Nukala Abhiram",
-  title: "Software Engineer — React.js & React Native",
+  title: "Software Engineer — React Native & React.js",
   location: "Hyd, IN",
   email: "abhiram.reddy122002@gmail.com",
   github: "https://github.com/AbhiramNukala",
   linkedin: "https://www.linkedin.com/in/nukala-abhiram-0a1828255",
   npm: "https://www.npmjs.com/~thedummyuser",
-  summary: `Software Engineer with ${exp.yearsPlus} of experience building production React.js web applications and React Native iOS/Android apps in TypeScript. Delivered admin dashboards, role-based access control, mobile payments, and store releases. Comfortable across the stack from UI and state management to native modules; published an open-source C++/JSI Nitro Module for React Native.`,
+  summary: `Software Engineer with ${exp.yearsPlus} of experience building and shipping production React Native (iOS & Android) and React.js web applications in TypeScript. Strong in performance optimization, state management (Redux Toolkit, RTK Query, TanStack Query), Cashfree payments, background location & push notifications, Expo/EAS CI/CD, and native C++/JSI Nitro Modules; actively expanding into Go backend systems.`,
 };
 
 export const links = {
@@ -35,97 +35,151 @@ export const links = {
 };
 
 export const skills = {
-  Languages: ["TypeScript", "JavaScript (ES6+)", "C++", "SQL", "Java"],
-  Mobile: [
-    "React Native (New Architecture, Hermes)",
-    "Expo (EAS Build/Submit/Update)",
+  Languages: ["TypeScript", "JavaScript (ES6+)", "Go", "C++", "Java", "SQL"],
+  "Mobile & Native": [
+    "React Native (New Arch, Hermes)",
+    "Expo (SDK 54, EAS Build/Update)",
+    "Native Modules (C++ / Nitro / JSI)",
     "React Navigation",
-    "Reanimated",
-    "Deep Linking",
-    "JSI",
-    "Nitro Modules",
+    "Reanimated & Gesture Handler",
+    "Background Location & Maps",
+    "Deep Linking & OS Permissions",
   ],
-  Web: [
+  "Web & UI": [
     "React.js",
+    "Vite",
     "React Router",
-    "Material UI",
+    "Material UI (MUI)",
     "Tailwind CSS",
-    "Formik",
-    "Yup",
-    "HTML5",
-    "CSS3",
-    "spring mcp",
+    "HTML5 & CSS3",
   ],
   "State & Data": [
     "Redux Toolkit",
     "RTK Query",
     "TanStack Query",
-    "REST APIs",
-    "OpenAPI",
+    "Zustand",
+    "Context API",
+    "REST APIs & OpenAPI",
     "Axios",
   ],
-  "Auth & Services": [
+  "Backend & Auth": [
+    "Go (Fiber, Echo, GORM, SQLite)",
     "Role-Based Access Control (RBAC)",
-    "JWT/Token Refresh",
+    "JWT, Token Refresh & SecureStore",
     "Cashfree Payment Gateway",
-    "Firebase (FCM)",
+    "Firebase FCM & APNs",
     "Sentry",
   ],
   "Testing & Tooling": [
     "Jest",
     "React Native Testing Library",
-    "GitHub Actions (CI/CD)",
-    "Git",
     "React DevTools Profiler",
+    "GitHub Actions (CI/CD)",
+    "Fastlane & OTA Updates",
+    "Git, Linux & AWS",
+    "Claude Code",
   ],
 };
 
 export const experience = [
   {
     company: "Mindwave AI Solutions",
-    role: "Software Engineer (React.js & React Native)",
+    role: "Software Engineer (React Native & React.js)",
     period: "May 2024 – Present",
     place: "Hyderabad, India",
     projects: [
       {
-        name: "Estimate AI",
-        meta: "React.js property-damage assessment platform",
-        tech: ["React.js", "RTK Query", "REST APIs", "Access Control"],
-        points: [
-          "Built role-specific interfaces and reusable components for a web app that generates property-damage estimates and repair-cost reports.",
-          "Implemented protected routes and client-side access control; integrated REST APIs with RTK Query and shipped file uploads with validation and error handling.",
-          "Ran client demos and turned feedback into scoped tasks while working with a four-developer frontend/backend team.",
-        ],
-      },
-      {
-        name: "Musidy",
-        meta: "React.js dashboards and React Native app",
-        tech: ["React.js", "React Native", "4-tier RBAC", "JWT Refresh", "Navigation"],
-        points: [
-          "Built most of the admin and artist web dashboards and contributed to the mobile app, released on both app stores.",
-          "Architected a 4-tier RBAC system across web, Android, and iOS with role-based navigation, protected routes, token refresh, and session management, enabling business-account onboarding and blocking unauthorized route access.",
-        ],
-      },
-      {
         name: "MedicalShare",
-        meta: "React Native app (300+ active users)",
+        meta: "Healthcare React Native App (300+ Active Users · Google Play)",
         tech: [
           "React Native",
           "Expo SDK 54",
-          "React Navigation",
-          "EAS Build",
+          "EAS Build/Update",
           "RTK Query",
-          "React.memo",
+          "React Navigation",
           "Cashfree",
           "Sentry",
           "Jest",
         ],
         points: [
-          "Migrated the legacy bare React Native codebase to Expo SDK 54 and React Navigation; standardized EAS cloud builds, cutting store release time from 4 hours to under 25 minutes.",
-          "Moved the data layer from Axios to RTK Query with automated cache invalidation, reducing redundant API calls.",
-          "Profiled renders with React DevTools and applied memoized selectors and React.memo to sustain 60 FPS list scrolling.",
-          "Owned the Cashfree checkout integration: deep-link redirects, payment verification, failure states, transaction history, and refund screens; coordinated webhook handling with backend developers.",
-          "Set up Sentry and EAS Update for OTA hotfixes, maintaining ≥99.5% crash-free sessions; wrote Jest tests run in GitHub Actions.",
+          "Migrated the legacy bare React Native codebase to Expo SDK 54 and React Navigation; standardized EAS cloud builds, cutting Google Play and App Store release time from 4 hours to under 25 minutes.",
+          "Migrated the data layer from Axios to RTK Query with automated cache invalidation to cut redundant API calls; profiled renders with React DevTools (React.memo, memoized selectors) to sustain 60 FPS list scrolling.",
+          "Owned the Cashfree payment gateway integration end-to-end: checkout, deep-link redirects, payment verification, failure recovery, transaction history, and refunds, coordinating webhook validation with the backend.",
+          "Set up Sentry monitoring, Jest tests in GitHub Actions CI/CD, and EAS Update OTA hotfixes, maintaining 99.5%+ crash-free sessions.",
+        ],
+      },
+      {
+        name: "SafeRoute",
+        meta: "Road User & Responder Mobile Apps (Google Play)",
+        tech: [
+          "React Native",
+          "Background Location",
+          "Maps & Routing",
+          "Concurrent Streaming",
+          "Firebase FCM",
+          "APNs",
+        ],
+        points: [
+          "Built real-time workflows across both apps: continuous background location tracking, maps, markers, and routing, alongside Android/iOS location-permission and battery-optimization handling.",
+          "Engineered concurrent API streaming of parallel telemetry and location data with reliable delivery over intermittent mobile networks.",
+          "Implemented Firebase FCM and APNs push notification handling that processes simultaneous alerts without dropped, duplicated, or overwritten notifications.",
+        ],
+      },
+      {
+        name: "Musidy",
+        meta: "Cross-Platform Music App & Web Dashboards (musidy.com)",
+        tech: [
+          "React Native",
+          "React.js",
+          "4-tier RBAC",
+          "JWT Refresh",
+          "Reanimated",
+          "Gesture Handler",
+        ],
+        points: [
+          "Architected a 4-tier RBAC system (Admin, Artist, User, Business / Moderator) across web, Android, and iOS with permission-based routing, protected routes, automated JWT refresh, and session management.",
+          "Built React Native playback features (seek, skip, silence-skip, deep linking, and Reanimated/Gesture Handler interactions) shipped to Google Play and the App Store, increasing session duration by ~25%.",
+          "Built React.js artist and admin dashboards supporting 300+ concurrent users, 100+ weekly song uploads, and content moderation workflows.",
+        ],
+      },
+      {
+        name: "Interval 360",
+        meta: "AI-Assisted Anonymous Team Feedback & HR Platform (interval360.com)",
+        tech: [
+          "React.js",
+          "TypeScript",
+          "Vite",
+          "Redux Toolkit",
+          "RTK Query",
+          "WebSockets",
+          "MUI",
+          "Tailwind CSS",
+          "Formik & Yup",
+        ],
+        points: [
+          "Owned the frontend UI across admin, user, and reporting pages for 3+ roles (employees, managers, executives), enabling teams to submit anonymous feedback with AI-driven severity tracking and automatic escalation to department heads.",
+          "Built server-driven dynamic UI components, reports, and API-driven tables tailored to user permissions, cutting duplicate table code by ~60% across 10+ screens.",
+          "Implemented a real-time WebSocket AI feedback chat interface that adapts dynamically per issue, alongside an admin AI rules page to configure evaluation and escalation rules.",
+        ],
+      },
+      {
+        name: "Estimate AI",
+        meta: "AI Insurance & Property-Damage Estimation Platform (estimateai.tech)",
+        tech: [
+          "React.js",
+          "TypeScript",
+          "Vite",
+          "Redux Toolkit",
+          "RTK Query",
+          "Verisk APIs",
+          "Formik & Yup",
+          "MUI",
+          "Tailwind CSS",
+        ],
+        points: [
+          "Built the React.js/TypeScript frontend and role-based access control (RBAC) for an insurance claims platform generating AI estimates for disaster and property-loss items, integrated with Xactimate and XactAnalysis via Verisk APIs.",
+          "Implemented protected routes, validated file uploads, and RTK Query API integrations, partnering with design and QA teams to translate Figma specs into production UI.",
+          "Ran client demos and stakeholder meetings to turn reports and feedback into shipped features, alongside automated CI/CD releases and peer code reviews (including validating AI-generated code) across a 4-developer team.",
         ],
       },
     ],
@@ -149,6 +203,13 @@ export const experience = [
   },
 ];
 
+export const education = {
+  degree: "Bachelor of Technology in Electrical and Electronics Engineering",
+  institution: "Malla Reddy Engineering College and Management Sciences",
+  place: "Secunderabad, India",
+  period: "2019 – 2024",
+};
+
 export const projects = [
   {
     title: "rn-udpb",
@@ -156,7 +217,7 @@ export const projects = [
     tag: "Open source · npm package",
     date: "Jul 2026",
     blurb:
-      "Published an open-source React Native UDP relay and discovery module to npm, implementing native socket code in C++ with Nitro Modules (JSI) for iOS and Android, avoiding bridge serialization overhead. Exposed the native layer through strict TypeScript definitions and configurable packet-filtering APIs; documented installation and usage and automated npm releases.",
+      "Published an open-source UDP broadcast relay and local network-discovery package for React Native to npm, implementing native C++ socket code exposed through Nitro Modules (JSI) on iOS and Android to avoid bridge serialization overhead. Provided strict TypeScript definitions, configurable packet-filtering APIs, and an automated npm release pipeline.",
     stack: ["C++", "JSI", "Nitro Modules", "TypeScript", "React Native"],
     links: [
       { label: "GitHub", href: "https://github.com/AbhiramNukala/rn-udpb" },
@@ -170,7 +231,7 @@ export const projects = [
     tag: "Open source · Mastodon client",
     date: "Jun – Sep 2026",
     blurb:
-      "Built a React Native Mastodon client with multi-feed timelines, full-text search, and media playback. Generated type-safe API services from Mastodon's OpenAPI spec, replacing hand-written request code; used TanStack Query for deduplication, optimistic updates, and background sync.",
+      "Built an open-source React Native Mastodon client featuring multi-feed timelines, full-text search, posting, media uploads and playback, and multi-account support. Generated type-safe API services from Mastodon's OpenAPI spec and used TanStack Query for request deduplication, optimistic updates, and background sync.",
     stack: ["React Native", "TanStack Query", "OpenAPI", "TypeScript"],
     links: [{ label: "Codeberg", href: "https://codeberg.org/kekekuku/Cosmos" }],
   },

@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # asset archives
 *.zip
+
+# personal knowledge & resume files
+Abhiram Nukala Resume.pdf
+nukala_abhiram_knowledge_profile.md
