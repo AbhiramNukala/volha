@@ -16,13 +16,13 @@ readingTime: 10 min read
 ---
 <small>By no means is this a setup guide or something intended to help you improve your configuration. This is simply about a few ways Nix has helped me.</small>
 
-It's been around 3 years since I started using Linux, and guess distro what I started with?
+It's been around 3 years since I started using Linux, and guess which distro I started with?
 
 **Manjaro.** Yup, Manjaro -> a pretty messed-up Linux distro, as everyone knows. But hey, what could I do? YouTube and Reddit promoted it like crazy, making it sound like it was _the one Linux distro you'd be using for the next 100 years._
 
 But later on i moved to **EndeavourOS**.
 
-back when i was a newbie **_I still consider my self a newbie_**, I had no idea what rolling-release or stable disros were. All I wanted was to use Linux.
+Back when i was a newbie **_I still consider myself a newbie_**, I had no idea what rolling-release or stable disros were. All I wanted was to use Linux.
 
 I've broken my system so many times that I've honestly lost count. I never know how to fix it, or where to even start looking for solutions. Every now and then, some random update comes along and breaks something else. Eventually, I just give up, reinstall the entire distro, and pretend nothing ever happened.
 
@@ -155,7 +155,7 @@ Let's say you're trying to configure something using Home Manager. MyNixOS makes
 For example, if you're trying to set up Hyprland using Home Manager, you can simply search for the relevant options and find the configuration you need without digging through endless documentation.
 ![my nixos img](https://raw.githubusercontent.com/AbhiramNukala/blogAssets/refs/heads/main/nix%20and%20wonders/mynixos.webp)
 
-this is how my matured Nixos config looks like now:
+Here's how my matured Nixos config looks like now:
 ![nixflakes setup](https://raw.githubusercontent.com/AbhiramNukala/blogAssets/refs/heads/main/nix%20and%20wonders/output.webp)
 
 
